@@ -1,0 +1,49 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    /* See also https://aka.ms/tsconfig/module */
+
+    /* Module System */
+    "module": "NodeNext",
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "moduleResolution": "NodeNext",
+
+    /* Node.js Types */
+    "types": ["node"],
+
+    /* Node.js Compatibility */
+    "esModuleInterop": true,  // allows import X from Y instead of import * as X from Y
+    "allowSyntheticDefaultImports": true, // allows default import from modules without default export, telling TypeScript "trust me, this default import will work at runtime"
+    "resolveJsonModule": true, // allows for json import and allows TypeScript to infer typing from JSON structure
+    "isolatedModules": true,  // ensures each file can be transpiled independently, critical for modern build tools or bundlers that do per-file transpilation
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+
+    /* Output */
+    "outDir": "dist",
+    "rootDir": "src",
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+    "noEmitOnError": true,
+
+    /* Maximum Type Safety */
+    "strict": true,
+    "noUncheckedIndexedAccess": true, // treats objects/array index access as potentially undefined, forcing you to handle that
+    "exactOptionalPropertyTypes": true, // optional properties can be missing, but can't be explicitly set as undefined – catches subtle bugs in db updates or json serializaion
+    "verbatimModuleSyntax": true, // prevents importing types as values, therefore keeping them at runtime when it shouldn't – eliminates ambiguity in module boundaries
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+
+    /* Style Options */
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noPropertyAccessFromIndexSignature": true,
+  },
+  "include": ["src/**/*", "prisma/**/*"],
+  "exclude": ["node_modules", "dist"]
+}

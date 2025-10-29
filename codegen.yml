@@ -1,0 +1,23 @@
+# ---------------------------------------------
+#  GraphQL Codegen configuration
+# ---------------------------------------------
+overwrite: true
+schema: "src/graphql/schema.graphql"
+
+generates:
+  src/graphql/generated/resolvers-types.ts:
+    plugins:
+      - typescript
+      - typescript-resolvers
+    config:
+      mapperTypeSuffix: Model
+      mappers:
+        Post: "@prisma/client#Post"
+        Issue: "@prisma/client#Issue"
+        Publication: "@prisma/client#Publication"
+        UserSubscription: "@prisma/client#UserSubscription"
+        User: "@prisma/client#User"
+      contextType: "src/graphql/context#Context"
+      useIndexSignature: true
+      scalars:
+        DateTime: string
